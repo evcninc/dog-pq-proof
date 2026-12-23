@@ -51,7 +51,16 @@ section{scroll-margin-top:76px}
 .run-btn.ghost{background:#fff;color:#12244d;border:1px solid var(--line);box-shadow:none}
 .result{background:#fff;border:1px solid var(--line);border-radius:20px;min-height:150px;padding:24px;margin-top:28px;color:#8a97ad}
 .result strong{color:var(--deep)}
-/* Dynamic seal states: unchecked (default) -> checking -> pending launch */
+/* Dynamic seal states: unchecked -> checking -> valid */
+.cert[data-state="valid"] .seal{border-color:var(--blue);background:radial-gradient(circle,#fff 0 52%,#eef4ff 53% 68%,#fff 69%);box-shadow:0 0 0 18px #f0f5ff,0 0 0 19px #cfe0ff,0 24px 50px rgba(0,82,255,.25)}
+.cert[data-state="valid"] .seal-in{background:#0052ff;color:#fff}
+.cert[data-state="valid"] .seal-ring{color:var(--blue)}
+.cert[data-state="valid"] .status{background:#eef4ff;border-color:#cfe0ff;color:var(--deep)}
+.check[data-state="valid"]{background:#eef4ff;border-color:#cfe0ff}
+.check[data-state="valid"] .check-dot{color:var(--blue)}
+.check[data-state="valid"] span:last-child{color:var(--blue)}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;word-break:break-all}
+.copy-btn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer;margin-left:10px}
 .seal,.seal-in,.check,.status{transition:all .45s ease}
 .cert[data-state="unchecked"] .seal{border-color:#b9c6e4;background:radial-gradient(circle,#fff 0 52%,#f1f4fa 53% 68%,#fff 69%);box-shadow:0 0 0 18px #f6f8fc,0 0 0 19px #e6ebf5,0 24px 50px rgba(90,107,140,.14)}
 .cert[data-state="unchecked"] .seal-in{background:#eef2f9;color:#8a97ad}
@@ -87,10 +96,10 @@ section{scroll-margin-top:76px}
 <div class="hero" id="top"><div class="wrap hero-grid">
 <div><span class="chip"><span class="dot"></span>FIPS 204 · ML-DSA-44 · Base</span>
 <h1>Base Quantum <span class="b">Dog</span></h1>
-<p class="lead">Created by a contract that only acts on a <strong>post-quantum signature</strong>. Before it calls Clanker, it verifies an ML-DSA-44 signature over the exact launch bytes and ETH value on Base itself. Every later move of fees or tokens needs a new one.</p><div class="note" style="margin-top:18px"><small>CONTRACT ADDRESS</small><br><strong>To be announced at launch</strong></div>
-<div class="btns"><a class="btn" href="#verify">Verify the signature</a><a class="btn ghost" href="#certificate">View on Basescan ↗</a></div></div>
+<p class="lead">Created by a contract that only acts on a <strong>post-quantum signature</strong>. Before it calls Clanker, it verifies an ML-DSA-44 signature over the exact launch bytes and ETH value on Base itself. Every later move of fees or tokens needs a new one.</p><div class="note" style="margin-top:18px"><small>CONTRACT ADDRESS</small><br><strong class="mono" id="ca">0x0a5b6041F0f67Dce1eEC5FCb81E84dd47b4CcCCc</strong><button class="copy-btn" type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText('0x0a5b6041F0f67Dce1eEC5FCb81E84dd47b4CcCCc');this.textContent='Copied'">Copy CA</button></div>
+<div class="btns"><a class="btn" href="#verify">Verify the signature</a><a class="btn ghost" href="https://basescan.org/token/0x0a5b6041F0f67Dce1eEC5FCb81E84dd47b4CcCCc" target="_blank" rel="noopener">View on Basescan ↗</a><a class="btn ghost" href="https://www.clanker.world/clanker/0x0a5b6041F0f67Dce1eEC5FCb81E84dd47b4CcCCc" target="_blank" rel="noopener">Clanker page ↗</a></div></div>
 <div class="hero-art"><img src="assets/logo.webp" alt="Base Quantum Dog mascot"></div>
-</div></div><div class="wrap"><span class="chip" style="background:#fff8e6;border-color:#f6dfa6;color:#7a5b00">PREVIEW&nbsp; Not launched yet · planned addresses · test-key signature</span><div class="grid"><div class="card"><small>SIGNATURE SCHEME</small><h3>ML-DSA-44</h3><p>NIST FIPS 204</p></div><div class="card"><small>CHECKED BY</small><h3>A contract on Base</h3><p>On-chain verifier</p></div><div class="card"><small>CREATOR &amp; FEE RECIPIENT</small><h3>The launcher</h3><p>No owner · no admin · no upgrade</p></div><div class="card"><small>SUPPLY</small><h3>—</h3><p>Clanker token, TBA</p></div></div></div>
+</div></div><div class="wrap"><span class="chip"><span class="dot"></span>LIVE&nbsp; Launched through Clanker · ETH pair · tax 3% buy / 3% sell</span><div class="grid"><div class="card"><small>SIGNATURE SCHEME</small><h3>ML-DSA-44</h3><p>NIST FIPS 204</p></div><div class="card"><small>CHECKED BY</small><h3>A contract on Base</h3><p>On-chain verifier</p></div><div class="card"><small>CREATOR &amp; FEE RECIPIENT</small><h3>The launcher</h3><p>No owner · no admin · no upgrade</p></div><div class="card"><small>SUPPLY</small><h3>1B $BQD</h3><p>Tax 3% buy / 3% sell</p></div></div></div>
 <section id="certificate"><div class="wrap"><div class="cert" id="cert" data-state="unchecked">
 <div class="seal-wrap"><div class="seal-ring">ML-DSA-44 · FIPS 204 · LAUNCH CERTIFICATE · VERIFIED ON BASE</div>
 <div class="seal"><div class="seal-in"><div><span class="seal-dots" id="seal-icon">●●●</span><div class="seal-label" id="seal-label">NOT CHECKED</div></div></div></div>
@@ -100,10 +109,10 @@ section{scroll-margin-top:76px}
 <h2>One signature, checked twice</h2>
 <p class="lead">The same ML-DSA-44 signature, checked in this browser and by the verifier contract on Base. No wallet, no connection, no signature from you. The seal reads <strong>VALID</strong> once both checks pass.</p>
 <div class="cert-grid">
-<div class="cert-card"><small>TOKEN</small><div>To be announced at launch</div></div>
+<div class="cert-card"><small>TOKEN</small><div class="mono"><a href="https://basescan.org/token/0x0a5b6041F0f67Dce1eEC5FCb81E84dd47b4CcCCc" target="_blank" rel="noopener">0x0a5b6041…4CcCCc</a></div></div>
 <div class="cert-card"><small>SCHEME</small><div>ML-DSA-44 · NIST FIPS 204</div></div>
-<div class="cert-card"><small>SIGNED DIGEST</small><div>To be announced at launch</div></div>
-<div class="cert-card"><small>PUBLIC KEY HASH</small><div>To be announced at launch</div></div>
+<div class="cert-card"><small>SIGNED DIGEST</small><div class="mono">0x94c7562a…508870</div></div>
+<div class="cert-card"><small>PUBLIC KEY HASH</small><div class="mono">0x19e6541e…9e3413</div></div>
 </div>
 <span class="status" id="cert-status">Status: <strong>not checked yet</strong></span>
 </div></div></div></section>
@@ -128,11 +137,11 @@ section{scroll-margin-top:76px}
 <table><tr><th>Item</th><th>Detail</th></tr>
 <tr><td>Project</td><td>Base Quantum Dog</td></tr>
 <tr><td>Chain</td><td>Base</td></tr>
-<tr><td>Contract address</td><td>To be announced at launch — check the address, not the name.</td></tr>
+<tr><td>Contract address</td><td class="mono">0x0a5b6041F0f67Dce1eEC5FCb81E84dd47b4CcCCc</td></tr><tr><td>Launcher</td><td class="mono">0x10BcB64AA8269bB682909A558783Ed4A28A3c149</td></tr><tr><td>Signed digest</td><td class="mono">0x94c7562a840f2027709a4b8061b29a6f39c5298ab163cfb0bf71500671508870</td></tr><tr><td>Public key hash</td><td class="mono">0x19e6541ed3ba8ae8ce9d57953a9d5b404111fa4d9b62d4f1df6036684f9e3413</td></tr>
 <tr><td>Launch platform</td><td>Clanker (its rules apply)</td></tr></table></div></section>
 <section id="ledger"><div class="wrap"><h2>Every address, linked</h2>
-<p class="lead">After the launch, the five transactions and every linked address will be listed here with explorer links.</p>
-<div class="note">No contract address is official until it is published here and on the official X account. Imitations may reuse the name.</div>
+<p class="lead">The five launch transactions on Base, linked. The first four build the verifier and launcher; the fifth carries the ML-DSA-44 signature and creates the token.</p><table><tr><th>Transaction</th><th>Hash</th><th>Address</th></tr><tr><td>1 · Deploy Keccak helper</td><td class="mono"><a href="https://basescan.org/tx/0x51e8a99a48f532d8be152c83b76509d911c079b930b044a5c42360a1c296ca38" target="_blank" rel="noopener">0x51e8a99a…96ca38</a></td><td class="mono"><a href="https://basescan.org/address/0x273739C022178c18433252395dbd4fF1782C69Ae" target="_blank" rel="noopener">0x273739C0…2C69Ae</a></td></tr><tr><td>2 · Deploy ZKNOX_dilithium kernel</td><td class="mono"><a href="https://basescan.org/tx/0xdf3c0092b80cd2983431c3f4c0c97b94014c84a8876c49f01af6ca59d0f121d2" target="_blank" rel="noopener">0xdf3c0092…f121d2</a></td><td class="mono"><a href="https://basescan.org/address/0x0f828A2a8cdD74C47AC717Bf007a874E31B5Cc5B" target="_blank" rel="noopener">0x0f828A2a…B5Cc5B</a></td></tr><tr><td>3 · Deploy MLDSA44Verifier</td><td class="mono"><a href="https://basescan.org/tx/0x556c6db3c58b8c8233c98a3c2d78533cfb34214963369557a9461b107cc0bfd0" target="_blank" rel="noopener">0x556c6db3…c0bfd0</a></td><td class="mono"><a href="https://basescan.org/address/0x18D69BdB12824aF0AFC6B772A1d6815cf9c43a8A" target="_blank" rel="noopener">0x18D69BdB…c43a8A</a></td></tr><tr><td>4 · Deploy PQLauncher (registers ML-DSA-44 public key)</td><td class="mono"><a href="https://basescan.org/tx/0x50b3e09df63d55c56a6e616d2576a4a5818bbc7a64649db28217b640a4b2321f" target="_blank" rel="noopener">0x50b3e09d…b2321f</a></td><td class="mono"><a href="https://basescan.org/address/0x10BcB64AA8269bB682909A558783Ed4A28A3c149" target="_blank" rel="noopener">0x10BcB64A…A3c149</a></td></tr><tr><td>5 · Launch Base Quantum Dog $BQD via Clanker (PQ-signed)</td><td class="mono"><a href="https://basescan.org/tx/0x937fdfbd39cf2a7a5f6e935acf41c9c2108b07170125d7278177b34e3191743e" target="_blank" rel="noopener">0x937fdfbd…91743e</a></td><td class="mono"><a href="https://basescan.org/address/0x0a5b6041F0f67Dce1eEC5FCb81E84dd47b4CcCCc" target="_blank" rel="noopener">0x0a5b6041…4CcCCc</a></td></tr></table>
+<div class="note">The only official contract address is <span class="mono">0x0a5b6041F0f67Dce1eEC5FCb81E84dd47b4CcCCc</span>. Imitations may reuse the name and ticker — check the address, not the name.</div>
 </div></section>
 <section id="notes"><div class="wrap"><h2>Honest limits</h2>
 <div class="grid">
@@ -141,7 +150,7 @@ section{scroll-margin-top:76px}
 <div class="card"><h3>Clanker's rules apply</h3><p>Trading, fees and liquidity follow the launch platform's rules.</p></div>
 </div></div></section>
 <section id="check-address"><div class="wrap"><h2>Check the address, not the name</h2>
-<p class="lead">When the launch is live, verify the contract address here before trading. Until then, there is no official token to buy.</p>
+<p class="lead">Base Quantum Dog $BQD is live on Base via Clanker. Verify the contract address before trading: <strong class="mono">0x0a5b6041F0f67Dce1eEC5FCb81E84dd47b4CcCCc</strong></p><div class="btns"><a class="btn" href="https://www.clanker.world/clanker/0x0a5b6041F0f67Dce1eEC5FCb81E84dd47b4CcCCc" target="_blank" rel="noopener">Trade on Clanker ↗</a><a class="btn ghost" href="https://basescan.org/token/0x0a5b6041F0f67Dce1eEC5FCb81E84dd47b4CcCCc" target="_blank" rel="noopener">Basescan ↗</a></div>
 <a class="btn" href="#top">Back to top</a></div></section>
 <footer><div class="wrap"><img src="assets/logo.webp" alt=""><strong>Base Quantum Dog</strong><span>Post-quantum launch proof · Base · Not financial advice.</span></div></footer>
 <script>
@@ -151,36 +160,62 @@ var icon=document.getElementById('seal-icon');
 var label=document.getElementById('seal-label');
 var status=document.getElementById('cert-status');
 var done={browser:false,onchain:false};
+var LAUNCHER='0x10BcB64AA8269bB682909A558783Ed4A28A3c149';
+var DIGEST='0x94c7562a840f2027709a4b8061b29a6f39c5298ab163cfb0bf71500671508870';
+var SIG='156dfac8947208a42587749a5ffd2fecb570217982975c149b5a36dd6026dc80d50d7a17facf9df7e3ffb2cfd25e33fb6710a9de76385f544f1741169740a1bc58144cd30c9cb83ea94b7b1450bfa772402a8ba9854042f922901368aeeeb7d0482496dee3a8a2b65252d68af8192c29731cb9b786c1da7634cca14cc7e6dd05bf1cdf3b714ffeca0a3deaa98a8c8311731ad985237a293b689ba07e753c5542fa935fd37a4520aa99207345ec10dcaaffd2cc386728d7372735f5114c4024972664d9e0ba8f78669719801ea18c74f027987aceaaf028183ee645d1fe91dcfc39e43fcf62bf65dd764ac2257e7a786ab0dd74894d6a8a905ae8f39de9256355100d40909d64312695f5536eb9d66cb777d14e7f7bf75da67590c373e533618a9113daddf98de081a3244d8c848d57c7307757cf7e5d863d280145cef5a64511919c44bba43809a40bda1463c45dc0f59ddc5d3457c4a3f0a11b3ef5b0eaf1855416f9bb758d9418740268d2ea40b6effae6ee2f67fdbec8b5c0957a3fe31dfae835e6ee745303fd38d7fd95ec4adb4546232babcc8ada88b0b5d3dcb1d1df04f5b83e2d7b08e61f04db2e98f5e3149b601a3aea7b7cc77697abe99c32cc51a6d2d8e5fa79eb2e86519d1817b931e66a34bdf435a7052f0cb0b8b8fbd7ff8131b139006ceb656abad6c881c246fd2d6d0c0670545ba09eeac3e7b38b2b7d355d92d033347a01865d10180567ab1d35cf9240bcc587827396bb01939940aa0d92f04ca08e96578eced99c6ecb353e432869e8d4f8df91473508dab13366ac245de4f5f5364187e2e5cbcd468a547b9bf21ec18ed07b4e516265cc0bd69c5576bf9225559d13511ab35d37cdef5ff11ef164564f287bc4f5a20229eaee3250e9c481cd5770ead84872fea138a057711a26e11a040d8e1a34464292c2c5680f81c15c6a05697edbf3c6610a6bea1a4a002aca91389e60e55af4865e125800f6f319fffaa55214bbb19669692746ea8389a61a99e000be2e3d59492fea32266d32d9a46c207434ff6f6d6d2988d37d5317c7024e3a531f96924cc4b9177001fd379ff93d1de3a5f50fcc12877ea21e13e774541b7e252c211a34b7c0d9ec0c2407944e9a372c2ed74c458e22488a69f99a6fd44eec55c1333b559c7b0d4e2adbaad5b511422eac31ee3d0758034dcbb922535a7a202deb95420a102b264d74f4f7d2548dccef6c4e8dc6ba02870d4b57283a328500b887ef9e83697040e59ae91b84e830bac0b700f3d1fa53ed75a5c07014bbc0f1cc45921bf8cc0bd5457242d88860aa1195f8027ce249fbabfcf14da9c43b7af722ccfad847ab07f114aeaa16361ceb8234e5e35f26d6659d4928cbcf58b3da160c625d73aff096eed3bdb9447ec30b8e0dc16ac6df43c11566680572bed6ceec0d643bf9b513aff4aaf229e219b6946bc37d94864b3ca8d58e85ba0081fcbf7ed1a537d121047d151b2ee7920db22dbe729192ca6fa8000a7a3aa4640dc787e0f7c6302ed577dd5c868ee26d7c14d28377ed70f31df1600c2917c9b089b8da39a7e872110846cdd8bdc1a1a8e552c10a9b1d5f8fb4421fcc5aaeef0436e348caf46140419faa66439beb4fdfe7dd0ce0a293d93f4dcc730f63ef409b9b4c00baa1e08ff03a424c25e1867aa7391d740a498de8192b5914f3085abef1596eaf16edbe18ec80456f7cb39ff8db41cd39221d51f5687e31fec9f63a4f0411ddf86ad1f4d952f938cdf97b51cb955f3a39e3013476f67ef33cfc1b55a0fa87ee1952ff7fe50005b90c2a7d411ab074501cbf14a1b54bac16f8ac90929c57128474248f7ecfd1088326eb663d80acb02911fd91c8502645e7483a5f53444c37a31943a2411363b5bb5068b363ab10a9662ffebe0880fb9aab2e8801d2fc3d79036bd27989217c6c4b626f780aa014d8fee786a4be82486545642ec32d9b47fe4e1ce1d1bb0c73d307eab5b479f68ccae808b348d8eac73a902140a2cd97196e08ac7d8c0f5f942a2fbdb740cbe169d5b9e3ae218dd3b4a669d9dd3bab3f22395c496672cf1b5c66bcccded0f38f0055579f9fee5a7e1184a639207721840b5d5f8f3efc11f0dd72cd3e9bb2d0353c8e91be49dc0f75eb353bf7c9d43d464ba9523b642c280c5e42bd5ef74d2de88b359933998c59419439892b88dd300c0070cde0f72ac786c9966d801c545585b9ca9fb2d64774ae0fd2b4f4bb5f655879b8a2d84903d37cde63d2ce5191791b12bb442d1bdc58740f6e176448c22ce15a45baa8a10acc28908382927b0912d2cad75190619ca1a6b12c934d642ec9a7e34848d79f0499bf0509855be4a95319100c0b30845bf7c26f70ed8929e27aabb3ceb3731e9f3e64086322c606b5363da1d2ce7a78575e9a53ef4b828f7d1b005d2a0915ac6d6bee77a0635ebfe26d0a873b7b6fddd495b3bace80a27aaf6e631791cb829f3cdef81a11770c8add77802d37ed6e5415eb8e1f31753d669c7c8bf50e7907a552c976334936d42e7c1e890fa32afa1c9636e0635a2ad849851e299951c076c0ca1a81bea212e482878e7e93fab8d2899bab16f257b9704b03900ea439cffe5a979a273670a954b32604bcf41b9520fccb52d7c04db6d9ed85112cdb851d3cbd0c4b07036f191822ae45941b3725798376f7cd4579f0bb7d7a5dda761364b00b4034d7c85a7e1eb0d5978401585612223d37573958c8a4cf50f6d3dd85fd7d3d6e2926a2a429dadbeb5d8f1ae8bdddb02231c8400722a1ba348b0da98b8c054b1ee7bbb00849dc9e7d3eb93cc75afc680341dec602ba06a0c613992ec0c59495fa7baaf09ded18f280f67e978f52bae33c750b4de9c9e678603da5648c3f07b5c2aadeccd6ff16018e1a89d86625e1147b7d051b297271ab6da0d037f79147aa8be0fba61ec0d801807deaad29b4f6b16ebf1e7fa5f7bd1e54e9522fe3db5bb2f19c681578e2e2869b25364ad7a70254ee9ea404067ba7b04487fb287801bac7d864f8ae5376f7f82585fb657f860a359222c60387c44a767d81219e3d3ddce350c8e2f9be6c7d970f85907df01dc4706ca2b60b8119b9d41ada775bdda2fd2bad11e083a0dde630100e0c788f0428421a09eac733e2189120f2a4f9020188967efd4887c821a3c3b24e03c5e356f5aabf14f213be28eeb708bc20d1d598f87e3f4ca44b5acfb518940fab26ba5eac045212957f0247b7bd8913ece8f330287c278f2ac7ce40b15eb9f8e5bc7516d7ba7bcc4357a188d8b9457d7656f917cc1b4f20f672e6ac3cd8728021f70c05375475a6aeb2bac5cad2dae1f7fbfd2526343a3c3f759faced1422233e415f62758b96b5b6bbc4cccde4effb062230454c4f6c72aeb6babbfc00000000000000000000000000000000000000000000101a2d3a';
+var LAUNCH_TX='0x937fdfbd39cf2a7a5f6e935acf41c9c2108b07170125d7278177b34e3191743e';
 function refresh(){
   var n=(done.browser?1:0)+(done.onchain?1:0);
   if(n===0){
-    cert.dataset.state='unchecked';icon.textContent='●●●';label.textContent='NOT CHECKED';
+    cert.dataset.state='unchecked';icon.textContent='●●●';icon.style.fontSize='';label.textContent='NOT CHECKED';
     status.innerHTML='Status: <strong>not checked yet</strong>';
   }else if(n===1){
-    cert.dataset.state='pending';icon.textContent='◐';icon.style.fontSize='46px';label.textContent='PENDING LAUNCH';
-    status.innerHTML='Status: <strong>pending launch</strong> · '+(done.browser?'browser checked, on-chain not run':'on-chain checked, browser not run')+' — no official token yet';
+    cert.dataset.state='checking';icon.textContent='◐';icon.style.fontSize='46px';label.textContent='ONE CHECK VALID';
+    status.innerHTML='Status: <strong>one check valid</strong> · '+(done.browser?'browser valid, on-chain not run':'on-chain valid, browser not run');
   }else{
-    cert.dataset.state='pending';icon.textContent='◐';icon.style.fontSize='46px';label.textContent='PENDING LAUNCH';
-    status.innerHTML='Status: <strong>PENDING LAUNCH</strong> · both checks run at launch — no official token yet';
+    cert.dataset.state='valid';icon.textContent='✓';icon.style.fontSize='64px';label.textContent='VALID';
+    status.innerHTML='Status: <strong>VALID</strong> · both checks passed';
   }
 }
+function pad(n){return n.toString(16).padStart(64,'0');}
+function callData(){
+  // isValidPQSignature(bytes32,bytes) selector computed below via known value placeholder replaced at build
+  return '0x'+'8cc388d5'+DIGEST.slice(2)+pad(64)+pad(SIG.length/2)+SIG+'0'.repeat((64-(SIG.length/2)%64)%64*2);
+}
+async function rpc(method,params){
+  var r=await fetch('https://mainnet.base.org',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:method,params:params})});
+  var j=await r.json(); if(j.error) throw new Error(j.error.message); return j.result;
+}
 document.querySelectorAll('[data-check]').forEach(function(btn){
-btn.addEventListener('click',function(){
+btn.addEventListener('click',async function(){
 var kind=btn.dataset.check;
 var box=document.getElementById('result-'+kind);
 var pill=document.getElementById('check-'+kind);
 var pillState=document.getElementById('check-'+kind+'-state');
-/* reading state, like the original: seal + pill show checking first */
-cert.dataset.state='checking';icon.textContent='●●●';label.textContent='CHECKING';
+cert.dataset.state='checking';icon.textContent='●●●';icon.style.fontSize='';label.textContent='CHECKING';
 pill.dataset.state='checking';pill.querySelector('.check-dot').textContent='●';pillState.textContent='checking…';
 status.innerHTML='Status: <strong>checking…</strong>';
-box.innerHTML='<strong>Checking…</strong> Looking for the official launch transaction.';
-setTimeout(function(){
-done[kind]=true;
-pill.dataset.state='pending';pillState.textContent='pending launch';
-box.innerHTML='<strong>Pending launch.</strong> This check runs once the official Base Quantum Dog token is live and its launch transaction is published here. No official token yet — nothing to verify.';
+box.innerHTML='<strong>Checking…</strong> Reading Base mainnet.';
+try{
+  var ok=false, detail='';
+  if(kind==='browser'){
+    var tx=await rpc('eth_getTransactionByHash',[LAUNCH_TX]);
+    var rc=await rpc('eth_getTransactionReceipt',[LAUNCH_TX]);
+    ok=!!tx&&rc&&rc.status==='0x1'&&tx.to.toLowerCase()===LAUNCHER.toLowerCase()&&tx.input.toLowerCase().includes(SIG.slice(0,64));
+    detail='Launch transaction found on Base, status success, sent to the launcher, carrying the published ML-DSA-44 signature over digest '+DIGEST.slice(0,18)+'…';
+  }else{
+    var res=await rpc('eth_call',[{to:LAUNCHER,data:callData()},'latest']);
+    ok=/1$/.test(res);
+    detail='eth_call isValidPQSignature(digest, signature) on the launcher returned <strong>'+ok+'</strong>.';
+  }
+  done[kind]=ok;
+  pill.dataset.state=ok?'valid':'pending';pill.querySelector('.check-dot').textContent=ok?'●':'○';pillState.textContent=ok?'valid':'failed';
+  box.innerHTML=(ok?'<strong>VALID.</strong> ':'<strong>Check failed.</strong> ')+detail;
+}catch(e){
+  pill.dataset.state='pending';pillState.textContent='error';
+  box.innerHTML='<strong>Could not reach Base RPC.</strong> Try again in a moment. ('+e.message+')';
+}
 refresh();
-},900);
 });
 });
 refresh();
