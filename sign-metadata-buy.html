@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Base Quantum Dog — metadata + first buy signing</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#f4f7ff;color:#0b1530;margin:0;padding:24px}
+.card{max-width:720px;margin:auto;background:#fff;border:1px solid #dbe4ff;border-radius:20px;padding:24px}
+h1{font-size:24px;margin:0 0 8px}.sub{color:#52607d}
+.step{border:1px solid #dbe4ff;border-radius:14px;padding:14px;margin:12px 0}
+.step.done{border-color:#22c55e;background:#f0fdf4}.step.locked{opacity:.45}
+button{background:#0052ff;color:#fff;border:0;border-radius:999px;padding:12px 20px;font-weight:700;cursor:pointer}
+button:disabled{background:#9db8ff;cursor:not-allowed}
+code{word-break:break-all;font-size:12px}.err{color:#b91c1c;font-weight:600}.ok{color:#15803d;font-weight:600}
+</style></head><body><div class="card">
+<h1>Base Quantum Dog — metadata + first buy signing</h1>
+<p class="sub">2 transactions on Base, signed one by one from your own wallet: (1) Clanker metadata website update via PQLauncher, (2) first buy 0.001 ETH of $BQD.
+Nothing is sent until you click and confirm in your wallet.</p>
+<p>Wallet required: <code id="sender"></code><br>
+Launcher: <code id="launcher"></code></p>
+<button id="connect">Connect wallet</button>
+<div id="guide" style="display:none;background:#fff7ed;border:1px solid #fdba74;border-radius:14px;padding:14px;margin:12px 0">
+<b>Wallet tidak terdeteksi di browser ini.</b><br>
+Halaman ini harus dibuka di browser yang ada wallet-nya (Chrome + MetaMask / Rabby / OKX), bukan di panel pratinjau Muse.<br><br>
+1. Salin link halaman ini, buka di Chrome.<br>
+2. Pastikan wallet <code>0x2573380a89d986226f722389ba57a15e0ea2e863</code> aktif, jaringan Base.<br>
+3. Klik Connect wallet, setujui di wallet.<br>
+Di HP: buka link ini dari browser bawaan aplikasi wallet (MetaMask Browser / OKX Discover).
+</div>
+<p id="status"></p>
+<div id="steps"></div>
+</div>
+<script>
+const PKG = {"chainId":8453,"sender":"0x2573380a89d986226f722389ba57a15e0ea2e863","startNonce":5,"balanceWei":"2079122091992163","launcher":"0x10BcB64AA8269bB682909A558783Ed4A28A3c149","factory":"0x572e88D3cD7f23E4241EB6ceDD96667271bF09A0","token":"0x0a5b6041F0f67Dce1eEC5FCb81E84dd47b4CcCCc","website":"https://dog-pq-proof.vercel.app/","metadata":"{\"description\":\"Base Quantum Dog — launched by a contract that only acts on a post-quantum ML-DSA-44 signature, verified on Base itself before it called Clanker.\",\"socialMediaUrls\":[{\"platform\":\"website\",\"url\":\"https://dog-pq-proof.vercel.app/\"}],\"auditUrls\":[]}","digest":"0xccc11a61ba1b2c158ab09926311baedccae7329b6f7cae9af3a157772504a075","pqNonce":"1","metaDeadline":1798647464,"buy":{"amountWei":"1000000000000000","quotedOutWei":"377157952323831281721627","minOutWei":"358300054707639717635545","slippageBps":500,"router":"0x6ff5693b99212da76ad316178a184ab56d299b43","poolId":"0x3d61f5a3bf752c766cee742402e99940fc4ab05483927673b368d5259ea60f45","deadline":1798129064},"txs":[{"step":1,"label":"Update Clanker metadata — add website dog-pq-proof.vercel.app (PQ-signed)","nonce":5,"to":"0x10BcB64AA8269bB682909A558783Ed4A28A3c149","value":"0","data":"0xd2c88a7c000000000000000000000000572e88d3cd7f23e4241eb6cedd96667271bf09a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000a0000000000000000000000000000000000000000000000000000000006b352ea800000000000000000000000000000000000000000000000000000000000002c000000000000000000000000000000000000000000000000000000000000001e48c4259660000000000000000000000000a5b6041f0f67dce1eec5fcb81e84dd47b4ccccc000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000a000000000000000000000000000000000000000000000000000000000000000086d6574616461746100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001087b226465736372697074696f6e223a2242617365205175616e74756d20446f6720e28094206c61756e63686564206279206120636f6e74726163742074686174206f6e6c792061637473206f6e206120706f73742d7175616e74756d204d4c2d4453412d3434207369676e61747572652c207665726966696564206f6e204261736520697473656c66206265666f72652069742063616c6c656420436c616e6b65722e222c22736f6369616c4d6564696155726c73223a5b7b22706c6174666f726d223a2277656273697465222c2275726c223a2268747470733a2f2f646f672d70712d70726f6f662e76657263656c2e6170702f227d5d2c22617564697455726c73223a5b5d7d0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000009749c5f18b4c8cdffa69acd1a7cdfd8d162cd5f36cb6d738f9544716b80ee16fa067c560ba969cfbe565cc91e0e095cca53b32283a265cef3a98456be5d7fe80fed6de8230699d3c510f239112b16961d4c732302ce693403fc9062c90df8260410e39fa3cfdb962e3e2d2046752e0abcf713b01c8de06b357e656bee3e548599c8779c5b8334f8b9bb4bf997933fd035b4ab002fbb559dae8250c12395bedc7c1c44abb15b37369656e23a36943e5ade267e44bc3f1d457caa9c6646c289e199003e11eb87871b1fadf761caeb8a875de88854cede4f8e62fd4a4eb455b216d0e68e527e13104663e7ed6b92a2639d479908fc568d03731d7a0d33af8aa830817fe0e9711624554912188dd6b901d6dff136ab7c8e587782dbadb5d2c95f23eca3d4aa6825fc3c9f7fa56778215f6255ee5edaee32f095899a40f57d037aa7cfadedf7ed45168c5cc9322e5a0765e2979dce6a4d4a8428fabc89031af21d4c142a80ee8e11c9830ca54e3fe075bbf22dedf981e1e5ee9876f72079b6b166edd264d657b255e34ead35d5d5212ca9628a272f2a68d88c7621e72c2139408e11dd680f1fe769f1cb8770bd91d3a71a3d747ccfe8b4cbfb2d7bb4526bdf933b2d17c4c70a228a7afae858ed50bf18858287bd1499632a74b0ed333a3a7afcb64f55d1c5d48947e570d661b4e13588982c41c029ad83d9083754834a0d8914b8ff4c89fc398fe75377f33cd93452a097171dc75295e0233c1d5d50654d3096f7d98379b268aa10d7d359fb85cc342165a130e881455174b75b4105457da2440870e17d0581e99cdb59c7712a1410abb4d408af9785c51ea44b008d1ecf9277313256dcc2d2c039274d5e972d8e034b4db3c25ce0b0a6d681f1f9be1da9a9e340d65fcbe71a63c407b2fdaaa41276d453ef5e3a6b30fbfc96eb89c55aa78b5af7f3a9f72157f57f560dabf24d8ab42b34036007fa0122b39c3e2ec6d0cf0be3021e410e2d24bf039c112523b375f663c28d04e5874ccf432a277f01be733d213a164d612f65933737d3cc7321a97405a0a48f09e87b4253a4ae680339eaf257871830466429805699d7d5a83c242810df8c4fa81c4bd0d9b02a3a6b6e46825d479c885fbb91a4025ecabc1470d9a865f37722acdcfb99b5c5def8788d89bba9bed1228283c84952b30a9cbfeaacd14574a7e74ae31a4b25960e792c7c6c3f9eeec04fcf246ccd605ccb37a2e9a5e0d325b7ad452cdcbb655cb510f570bf06a563792a7eee34cae5c1cfe38b3d1e1572326dc1733ade5ae4b98415e8c0f5e72f69ac55819b327008d4a504da1c4d2ab9f3e6a95b27d1308a4fb969bcfae4903eddda2cdbbc9132761a6116d82fb4e007e4b09cd2ecdc0b8bf00dc397fc4d820f3d4028d989ba4313915a578d1be9455fe43381bdd5acacd9c897d98906193f7030ac5eae8ee1470ccc0cf707a2691411664385c2aae0dee2ec2666e72d7be9e47678f0dacdaa9e86c33cb2ec7fe752ef1bb34fbbc135f798c47ec8e7ff08650f87ec5c0bf9f671a20073d021b573f85d7fa1043bd11e0f4253943659004a30893ec9aa8c6c463199898e388a7e65ea2f1ff24e404a05636b7392ac0e083a7025a9eaa7cb7ffd66773daa6b4b9950bba7dc10102916d40053249d6feb9d0252a5061b261f51c4d69e27aa5fe3fddbc9853bdcc10ea1f8a96d6d2100236d3c4d3d761e0073a6684aaf87427f9c56706f0c3e498990782346886ce3a32d69d6ddd81070964a665ab50249929639b6c781330215152a8c2f712c45b2da7e5696ae18768e31045f9539c328906e054cdfa070fa24ff73ddc3821ddf4539d1005b9ca82f6d78c92662de76ac93bc64780004bee0c7e5fe0b05717a23537d63e26ffd65db00f96b79b2b761f3803611365befc3b0fa1b0d7d53f5b94cdfe18cb0f834357605071875a2070ae4847ad52c627192f556586e8a5dcf95a0e1d8ade1f42766fa761671393725ce4bc870b7c9493384cf6ed793e06da7296bcedd21bc1b1e18ce553382afacf94d1ff05e12c38fa5d7092ca57a71d377f69e5c355549b3aeff8455e475ee487a2245ff7e370cbcf72a2327ba13e5f4b844f7c0c366671fc30abca809989ff864423fa6f77ec6f2dc88f32018131cedd8816081f7c23b55c0c8e235e8c1be793c9c48ccf48ff1cf1a91baaff09bbb0173348f9ed9987f9010215c52eb99cb7726127e78c7ea9d6c42b6e588fe53e3d6027bebceb92ced50caf44f603445e1d2ab5e05155f1b316eaae458cdd674f3749b4cfc0b2480b2d621279fa0f311d45c70b79a65550916a2d88dd1f16ff22112815484325998946a7616ab3d6385ba9b688a638fa2e10a7a7159a792659490b10dea0eec46a81560bfbde6a730dc4dc2f1a23744a33e932729305780c7d87c8b13fedc3870542676021f830f3dbabed70b71bc756a855e95aaf11aefdf570121696818eac12f4fe09d3debbb05f8f6739d6f45edcf9e2f2a1824c8cddc393281d25f7d9d3222f52cec2f404f42e514999632a48973dd3e24d66ccccaf26c63512c3e937b4e14c09533378e18ff5d2a5e786240e76c5ea994c47cb8a7a3b22fa2f76d83566afa0c22d06d8bee9e1c354c3313a8fa5e475fddcaeab0891e8c8b2f9a5d7f345371f7ae993ea70f06d090dd7c466a2ebe1c0021e0532017894430346036eeed3365ba545eea6706dae05ae143822676bff3dc6b666cab1b30004c4b5d4a06e7ef61e3ee947913147167c8d6832cc895eb17279c015daa326d630caa7214fd92f7a207a93bb51bd719cc483f2d7ff5d861f6e4e97c2a2d1cd2fbcaaae99eda854c95331d8a2958806fdf55b15ef9909a548f0a179549c210479015b0fe8c785aec39b9a8f1cf24d19591adba0c2fdb67db4736b708bd809b9a73a55c68077e3542d87bdfb09ff522d5404fd8c1f60feda3ab268eb4b7c812cf8b979d0e4d36f85cafc399b395bc65e1b65096c72d6bee0d2a8f7d88486f9e559ac84f820ec2f12c03d089eaec4db9b78c5772fa4ddd47005a4e1dbffc6cef19108c7a7a3f90537db97540e96151d946299d9314e69613a776ad0fa3cd795cc6223820d3ae56041c57e4bbb165c84e495e538b4c43f999256cbff64b48774ccb0240759464a1a1b5e55aaa47d1a97204043bc31d7649d9eb865245a0b1866f409c834ee6d1c71db0a047c002c35b438f3156682464f3691e169f75a38269e266efa41580b4f0d28605d50c425cc0f5211e4e42bc7e9ffbe04c8922e84ad801c94f26b6984de63d506e6717c5cf1367cf8e070e13293a51647c7db7c6cdd0dee1e6fd0104181c2b3438424b566566727b7e91a7aebddae6fd1b282c3c44475e6994a2abaec6ceddfa202a363f80949c9ea6bbc6e4ff00000000000000000000000011273744000000000000000000000000","gasLimit":1220378,"expectedAddress":null},{"step":2,"label":"First buy 0.001 ETH of $BQD (Uniswap v4, min ~358,300 BQD)","nonce":6,"to":"0x6ff5693b99212da76ad316178a184ab56d299b43","value":"1000000000000000","data":"0x3593564c000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000a0000000000000000000000000000000000000000000000000000000006b2d45a800000000000000000000000000000000000000000000000000000000000000011000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000320000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000000000000000000003060c0f00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000001c00000000000000000000000000000000000000000000000000000000000000220000000000000000000000000000000000000000000000000000000000000014000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000a5b6041f0f67dce1eec5fcb81e84dd47b4ccccc000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000c80000000000000000000000005e320ea6278107968c119942e57d876c5f922acc000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000038d7ea4c68000000000000000000000000000000000000000000000004bdf7c21798c74cea5d9000000000000000000000000000000000000000000000000000000000000012000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000040000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000038d7ea4c6800000000000000000000000000000000000000000000000000000000000000000400000000000000000000000000a5b6041f0f67dce1eec5fcb81e84dd47b4ccccc000000000000000000000000000000000000000000004bdf7c21798c74cea5d9","gasLimit":338260,"expectedAddress":null}]};
+const $=id=>document.getElementById(id);
+$("sender").textContent=PKG.sender;$("launcher").textContent=PKG.launcher;
+let account=null,done=0;
+const hex=n=>"0x"+BigInt(n).toString(16);
+function render(){
+  $("steps").innerHTML=PKG.txs.map((t,i)=>`
+   <div class="step ${i<done?"done":i>done?"locked":""}">
+    <b>Step ${t.step} of 2 — ${t.label}</b><br>
+    <span class="sub">nonce ${t.nonce}${t.expectedAddress?" · creates "+t.expectedAddress:" · to "+t.to}</span><br><br>
+    <button ${(!account||i!==done)?"disabled":""} onclick="send(${i})">${i<done?"Done ✓":"Sign & send step "+t.step}</button>
+    <div id="r${i}"></div>
+   </div>`).join("");
+}
+async function rpc(method,params){
+  const r=await fetch("https://mainnet.base.org",{method:"POST",headers:{"content-type":"application/json"},
+    body:JSON.stringify({jsonrpc:"2.0",id:1,method,params})});
+  return (await r.json()).result;
+}
+let eth=null;
+const discovered=[];
+window.addEventListener("eip6963:announceProvider",e=>{if(e.detail&&e.detail.provider)discovered.push(e.detail.provider);});
+window.dispatchEvent(new Event("eip6963:requestProvider"));
+function pickProvider(){
+  if(discovered.length)return discovered[0];
+  if(window.ethereum){
+    if(Array.isArray(window.ethereum.providers)&&window.ethereum.providers.length)return window.ethereum.providers[0];
+    return window.ethereum;
+  }
+  return null;
+}
+async function waitProvider(ms){
+  const t0=Date.now();
+  while(Date.now()-t0<ms){const p=pickProvider();if(p)return p;await new Promise(r=>setTimeout(r,250));}
+  return pickProvider();
+}
+$("connect").onclick=async()=>{
+  $("status").textContent="Mencari wallet…";
+  eth=await waitProvider(3000);
+  if(!eth){
+    $("guide").style.display="block";
+    $("status").innerHTML='<span class="err">Wallet tidak terdeteksi. Ikuti panduan di atas, lalu buka halaman ini di Chrome / browser wallet.</span>';
+    return;
+  }
+  $("guide").style.display="none";
+  try{
+    const accs=await eth.request({method:"eth_requestAccounts"});
+    account=accs[0];
+    let chain=await eth.request({method:"eth_chainId"});
+    if(chain!=="0x2105"){
+      try{await eth.request({method:"wallet_switchEthereumChain",params:[{chainId:"0x2105"}]});}
+      catch(e){
+        if(e.code===4902){await eth.request({method:"wallet_addEthereumChain",params:[{chainId:"0x2105",chainName:"Base",nativeCurrency:{name:"Ether",symbol:"ETH",decimals:18},rpcUrls:["https://mainnet.base.org"],blockExplorerUrls:["https://basescan.org"]}]});}
+        else throw e;
+      }
+      chain=await eth.request({method:"eth_chainId"});
+    }
+    if(account.toLowerCase()!==PKG.sender.toLowerCase()){
+      $("status").innerHTML='<span class="err">Wallet salah. Ganti ke '+PKG.sender+' lalu Connect lagi.</span>';account=null;
+    }else{
+      const n=parseInt(await rpc("eth_getTransactionCount",[account,"latest"]),16);
+      $("status").innerHTML=n===PKG.startNonce+done
+        ?'<span class="ok">Connected. Ready for step '+(done+1)+'.</span>'
+        :'<span class="err">Nonce is '+n+', expected '+(PKG.startNonce+done)+'. Stop — package must be rebuilt.</span>';
+      if(n!==PKG.startNonce+done)account=null;
+    }
+  }catch(e){
+    $("status").innerHTML='<span class="err">'+(e.code===4001?"Permintaan connect ditolak di wallet. Klik Connect lagi dan setujui.":e.message)+'</span>';
+  }
+  render();
+};
+async function send(i){
+  const t=PKG.txs[i],out=$("r"+i);
+  try{
+    const n=parseInt(await rpc("eth_getTransactionCount",[account,"latest"]),16);
+    if(n!==t.nonce)throw new Error("Nonce "+n+" != expected "+t.nonce+". Stop.");
+    const hash=await eth.request({method:"eth_sendTransaction",params:[{
+      from:account,to:t.to||undefined,value:hex(t.value),data:t.data,gas:hex(t.gasLimit),maxFeePerGas:"0x2faf080",maxPriorityFeePerGas:"0x4c4b40"}]});
+    out.innerHTML="Sent: <code>"+hash+"</code><br>Waiting for confirmation…";
+    for(;;){
+      const rc=await rpc("eth_getTransactionReceipt",[hash]);
+      if(rc){
+        if(rc.status!=="0x1")throw new Error("Transaction reverted: "+hash);
+        out.innerHTML='<span class="ok">Confirmed ✓</span> <code>'+hash+"</code>"+
+          (rc.contractAddress?"<br>Contract: <code>"+rc.contractAddress+"</code>":"");
+        done++;break;
+      }
+      await new Promise(r=>setTimeout(r,2500));
+    }
+    if(done===2)$("status").innerHTML='<span class="ok">All 2 done — metadata updated + first buy sent. Send both hashes back for verification.</span>';
+  }catch(e){out.innerHTML='<span class="err">'+e.message+"</span>";}
+  render();
+}
+render();
+</script></body></html>
