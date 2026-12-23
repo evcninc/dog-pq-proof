@@ -41,11 +41,11 @@ footer .wrap{display:flex;gap:14px;align-items:center;flex-wrap:wrap}footer img{
 .cert-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}.cert-card{background:#f6f8fc;border:1px solid var(--line);border-radius:18px;padding:20px}.cert-card small{letter-spacing:2px;color:var(--mut);font-weight:800}.cert-card div{font-weight:800;color:var(--ink);margin-top:8px;word-break:break-word}
 .status{display:inline-block;margin-top:20px;background:#f0f5ff;border:1px solid #cfe0ff;color:var(--deep);border-radius:999px;padding:12px 20px;font-weight:700}
 @media(max-width:820px){.cert{grid-template-columns:1fr;padding:28px}.cert-grid{grid-template-columns:1fr}.cert h2{font-size:36px}}
-@media(max-width:820px){.hero-grid{grid-template-columns:1fr}h1{font-size:38px}.nav{display:none}}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr}h1{font-size:38px}.topbar-row{flex-wrap:wrap;height:auto;min-height:64px;padding:10px 0}.nav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.nav a{white-space:nowrap}}
 </style></head><body>
 <header class="topbar"><div class="wrap topbar-row">
 <a class="brand" href="#top"><img src="assets/logo.webp" alt="Base Quantum Dog">Base Quantum Dog</a>
-<nav class="nav"><a href="#certificate">Certificate</a><a href="#method">Method</a><a href="#message">Message</a><a href="#record">Record</a><a href="#limits">Limits</a><a class="pill" href="#verify">Verify</a></nav>
+<nav class="nav"><a href="#certificate">Certificate</a><a href="#how-it-works">How it works</a><a href="#signed-message">Signed message</a><a href="#ledger">Ledger</a><a href="#notes">Notes</a></nav>
 </div></header>
 <div class="hero" id="top"><div class="wrap hero-grid">
 <div><span class="chip"><span class="dot"></span>FIPS 204 · ML-DSA-44 · Base</span>
@@ -70,23 +70,23 @@ footer .wrap{display:flex;gap:14px;align-items:center;flex-wrap:wrap}footer img{
 </div>
 <span class="status">Status: <strong>PENDING</strong> · checks run at launch — no official token yet</span>
 </div></div></div></section>
-<section id="method"><div class="wrap"><h2>What is Base Quantum Dog?</h2>
+<section id="how-it-works"><div class="wrap"><h2>What is Base Quantum Dog?</h2>
 <div class="grid">
 <div class="card"><h3>What post-quantum means</h3><p>A future quantum computer running Shor's algorithm could break today's signatures. Post-quantum signatures are built to resist that.</p></div>
 <div class="card"><h3>What was done here</h3><p>The launcher signed with a post-quantum key, and the signature was checked on-chain before the token launch.</p></div>
 <div class="card"><h3>How to check it yourself</h3><p>Re-run the verification from the published key and message — no trust in this website required.</p></div>
 </div></div></section>
-<section id="message"><div class="wrap"><h2>What the key signed</h2>
+<section id="signed-message"><div class="wrap"><h2>What the key signed</h2>
 <table><tr><th>Item</th><th>Detail</th></tr>
 <tr><td>Project</td><td>Base Quantum Dog</td></tr>
 <tr><td>Chain</td><td>Base</td></tr>
 <tr><td>Contract address</td><td>To be announced at launch — check the address, not the name.</td></tr>
 <tr><td>Launch platform</td><td>Clanker (its rules apply)</td></tr></table></div></section>
-<section id="record"><div class="wrap"><h2>Every address, linked</h2>
+<section id="ledger"><div class="wrap"><h2>Every address, linked</h2>
 <p class="lead">After the launch, the five transactions and every linked address will be listed here with explorer links.</p>
 <div class="note">No contract address is official until it is published here and on the official X account. Imitations may reuse the name.</div>
 </div></section>
-<section id="limits"><div class="wrap"><h2>Honest limits</h2>
+<section id="notes"><div class="wrap"><h2>Honest limits</h2>
 <div class="grid">
 <div class="card"><h3>The sending wallet used ECDSA</h3><p>The post-quantum signature applies to the launcher proof, not to every wallet transaction.</p></div>
 <div class="card"><h3>Unaudited research verifier</h3><p>The verifier is research code and has not had an external audit.</p></div>
